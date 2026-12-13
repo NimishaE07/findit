@@ -79,6 +79,12 @@ vercel deploy --prod
 
 The container runtime is in Beta. MongoDB Atlas persists both application records and image bytes through GridFS. Vercel credentials and database secrets are intentionally not embedded in this repository.
 
+## Render deployment
+
+The Render Blueprint in [render.yaml](./render.yaml) configures a public web service to build the existing Java 21 container from `Dockerfile.vercel`. It uses `/login` as its health check and prompts for the MongoDB URI, username, and password as dashboard-managed values.
+
+The current Render logs show a Node/Yarn service configuration, which cannot run this Java application. Create or sync a Render Blueprint from this repository's `render.yaml` and provide `MONGODB_URI`, `MONGODB_USERNAME`, and `MONGODB_PASSWORD` in Render's environment settings. Confirm the new service passes its health check before changing any existing service or custom domain. The Blueprint defaults `MONGODB_DATABASE` to `nimishae07_db_user`; change it in Render if the Atlas database has a different name.
+
 ## Administrator
 An administrator is seeded only when both `ADMIN_EMAIL` and `ADMIN_PASSWORD` are configured. No default administrator password is shipped.
 
