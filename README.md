@@ -57,15 +57,16 @@ Open `http://localhost:8080`.
 
 The project is configured for Vercel's **Container Runtime (Beta)** using [Dockerfile.vercel](./Dockerfile.vercel). This runs the Java server as a container; Vercel's standard static-site deployment cannot run Spring Boot.
 
-Before deploying, provision a network-accessible MongoDB Atlas database and set these Production environment variables in the Vercel project settings:
+Connect the Vercel Marketplace MongoDB Atlas integration to the project. The configured `MONGODB_ATLAS` connection provides `MONGODB_ATLAS_MONGODB_URI`, which the application prefers. For a manually configured database, set these Production environment variables in Vercel project settings:
 
 | Variable | Value |
 | --- | --- |
 | `SPRING_PROFILES_ACTIVE` | `vercel` |
-| `MONGODB_URI` | MongoDB Atlas connection string |
-| `MONGODB_DATABASE` | Target database name |
-| `MONGODB_USERNAME` | MongoDB database user |
-| `MONGODB_PASSWORD` | MongoDB password (Vercel secret) |
+| `MONGODB_ATLAS_MONGODB_URI` | Vercel Marketplace MongoDB Atlas connection string (preferred) |
+| `MONGODB_URI` | Optional fallback MongoDB connection string |
+| `MONGODB_DATABASE` | Target database name (defaults to `nimishae07_db_user`) |
+| `MONGODB_USERNAME` | Optional database user when the URI has no credentials |
+| `MONGODB_PASSWORD` | Optional password when the URI has no credentials (Vercel secret) |
 | `ADMIN_EMAIL` | Email for the first administrator |
 | `ADMIN_PASSWORD` | Unique, strong administrator password |
 
