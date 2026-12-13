@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Potential Matches')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="dashboard-layout">
+  <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+  <section class="dashboard-content">
+    <div class="dashboard-top"><div><p>Computer-vision and listing similarity</p><h1>Potential Matches</h1></div><a href="/browse" class="btn btn-outline-primary">Browse reports</a></div>
+    <div class="alert alert-primary"><i class="fa-solid fa-circle-info"></i> These are suggestions—not confirmed matches. Scores combine image perceptual similarity, category, description and location.</div>
+    <div class="row g-3">
+      <div class="col-lg-6" th:each="match:${matches}">
+        <article class="feature-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div><span class="feature-badge match"><i class="fa-solid fa-wand-magic-sparkles"></i> Potential match</span><span class="feature-badge urgent" th:if="${match.item.urgent || match.otherItem.urgent}"><i class="fa-solid fa-bolt"></i> Urgent</span></div>
+            <span class="match-score" th:text="${match.score+'% similar'}">50% similar</span>
+          </div>
+          <div class="d-flex gap-3 mt-3 align-items-center">
+            <div class="report-thumb d-grid place-items-center"><i class="fa-solid fa-box-open"></i></div>
+            <div><strong th:text="${match.item.itemName}">Your report</strong><small class="d-block text-muted" th:text="${match.item.reportType+' · '+match.item.city}"></small></div>
+            <i class="fa-solid fa-arrow-right text-primary"></i>
+            <div><strong th:text="${match.otherItem.itemName}">Candidate</strong><small class="d-block text-muted" th:text="${match.otherItem.reportType+' · '+match.otherItem.city}"></small></div>
+          </div>
+          <p class="mt-3 mb-2" th:text="${#strings.abbreviate(match.otherItem.description,150)}"></p>
+          <small class="text-muted" th:if="${match.imageScore>0}" th:text="${'Image similarity: '+match.imageScore+'%'}"></small>
+          <a class="btn btn-outline-primary w-100 mt-3" th:href="@{/items/{id}(id=${match.otherItem.id})}">Review potential match</a>
+        </article>
+      </div>
+      <div class="col-12" th:if="${#lists.isEmpty(matches)}"><div class="empty-state"><i class="fa-solid fa-magnifying-glass"></i><h3>No potential matches yet</h3><p>We will compare new reports with yours automatically.</p><a href="/browse" class="btn btn-primary">Browse items</a></div></div>
+    </div>
+  </section>
+</main>
+<div th:replace="~{fragments/notifications :: notifications}"></div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.vercel
+/target/
+/data/
+/.env
+/.env.*
+!/.env.example
+*.log

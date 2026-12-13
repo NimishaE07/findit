@@ -1,0 +1,6 @@
+.git
+.vercel
+target
+data
+uploads
+*.log

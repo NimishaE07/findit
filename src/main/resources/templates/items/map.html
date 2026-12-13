@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Item Map')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="browse-section">
+  <div class="container">
+    <div class="section-heading">
+      <div><span class="eyebrow">OpenStreetMap</span><h2>Nearby lost & found</h2></div>
+      <a href="/browse">Browse list <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <form class="map-filter" action="/map">
+      <select name="type">
+        <option value="">All reports</option>
+        <option value="LOST" th:selected="${type=='LOST'}">Lost</option>
+        <option value="FOUND" th:selected="${type=='FOUND'}">Found</option>
+      </select>
+      <select name="category">
+        <option value="">All categories</option>
+        <option th:each="c:${ {'Electronics','Documents','Wallet','Bags','Jewellery','Clothing','Accessories','Keys','Books','Others'} }" th:value="${c}" th:text="${c}" th:selected="${category==c}"></option>
+      </select>
+      <input name="city" th:value="${city}" placeholder="Filter by city">
+      <label class="d-flex align-items-center gap-2"><input type="checkbox" name="urgent" value="true" th:checked="${urgent}"> Urgent only</label>
+      <button class="btn btn-primary">Filter map</button>
+    </form>
+    <p class="map-approx-note"><i class="fa-solid fa-shield-halved"></i> Pins are rounded to an approximate area. Reporter addresses and exact coordinates are never shown.</p>
+    <div id="itemsMap" class="items-map" aria-label="Map of reported items"></div>
+    <div class="empty-state mt-4" th:if="${#lists.isEmpty(markers)}"><i class="fa-solid fa-map-location-dot"></i><h3>No mapped reports yet</h3><p>Choose an approximate location when submitting an item report.</p></div>
+    <div class="d-none">
+      <div data-map-item th:each="marker:${markers}"
+           th:data-id="${marker.id}" th:data-name="${marker.itemName}" th:data-type="${marker.reportType}"
+           th:data-city="${marker.city}" th:data-lat="${marker.latitude}" th:data-lng="${marker.longitude}"
+           th:data-urgent="${marker.urgent}"></div>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/map.js"></script>
+<script>initItemsMap('itemsMap');</script>
+</body>
+</html>

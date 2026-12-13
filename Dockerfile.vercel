@@ -1,0 +1,18 @@
+FROM maven:3.9.9-eclipse-temurin-21-alpine AS build
+WORKDIR /workspace
+COPY pom.xml .
+COPY src ./src
+RUN mvn -B -DskipTests package
+
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+RUN addgroup -S spring && adduser -S spring -G spring \
+    && mkdir -p /tmp/findit-uploads \
+    && chown -R spring:spring /app /tmp/findit-uploads
+COPY --from=build --chown=spring:spring /workspace/target/findit-1.0.0.jar /app/findit.jar
+USER spring
+ENV PORT=8080
+ENV FINDIT_UPLOAD_DIR=/tmp/findit-uploads
+ENV SPRING_PROFILES_ACTIVE=vercel
+EXPOSE 8080
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/findit.jar"]

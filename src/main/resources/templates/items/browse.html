@@ -1,0 +1,16 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/head :: head('Browse Items')}"></head><body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav><main>
+<section class="browse-hero"><div class="container"><span class="eyebrow">Community listings</span><h1>Browse lost & found items</h1></div></section>
+<section class="browse-section"><div class="container">
+<form action="/browse" class="filter-bar"><div class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input name="q" th:value="${q}" placeholder="Search name, keyword or location"></div>
+<select name="type"><option value="">All reports</option><option value="LOST" th:selected="${type=='LOST'}">Lost items</option><option value="FOUND" th:selected="${type=='FOUND'}">Found items</option></select>
+<select name="category"><option value="">All categories</option><option th:each="c:${ {'Electronics','Documents','Wallet','Bags','Jewellery','Clothing','Accessories','Keys','Books','Others'} }" th:value="${c}" th:text="${c}" th:selected="${category==c}"></option></select>
+<input name="city" th:value="${city}" placeholder="City">
+<select name="sort"><option value="newest" th:selected="${sort=='newest'}">Newest first</option><option value="oldest" th:selected="${sort=='oldest'}">Oldest first</option><option value="urgent" th:selected="${sort=='urgent'}">Urgent first</option></select>
+<select name="urgent"><option value="">All priorities</option><option value="true" th:selected="${urgent==true}">Urgent only</option></select><button class="btn btn-primary">Apply</button></form>
+<div class="browse-meta"><strong th:text="${items.totalElements+' items'}">0 items</strong></div>
+<div class="text-end mb-3"><a class="btn btn-outline-primary btn-sm" href="/map"><i class="fa-solid fa-map-location-dot"></i> View on map</a></div>
+<div class="row g-4"><div class="col-md-6 col-lg-4" th:each="item:${items.content}"><div th:replace="~{fragments/item-card :: card(${item})}"></div></div>
+<div class="col-12 empty-state" th:if="${items.empty}"><i class="fa-solid fa-magnifying-glass"></i><h3>No matching items</h3><p>Try changing your search or filters.</p><a class="btn btn-primary" href="/browse">Clear filters</a></div></div>
+<nav th:if="${items.totalPages>1}" class="pagination-wrap"><ul class="pagination"><li th:each="i:${#numbers.sequence(0,items.totalPages-1)}" class="page-item" th:classappend="${i==items.number?'active':''}"><a class="page-link" th:href="@{/browse(q=${q},type=${type},category=${category},city=${city},urgent=${urgent},sort=${sort},page=${i})}" th:text="${i+1}"></a></li></ul></nav>
+</div></section></main><footer th:replace="~{fragments/footer :: footer}"></footer></body></html>

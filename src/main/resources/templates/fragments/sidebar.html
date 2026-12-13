@@ -1,0 +1,13 @@
+<aside th:fragment="sidebar" class="dashboard-sidebar" xmlns:th="http://www.thymeleaf.org">
+  <a href="/dashboard"><i class="fa-solid fa-grid-2"></i><span>Overview</span></a>
+  <a href="/items/lost/new"><i class="fa-solid fa-circle-minus"></i><span>Report Lost</span></a>
+  <a href="/items/found/new"><i class="fa-solid fa-circle-plus"></i><span>Report Found</span></a>
+  <a href="/browse"><i class="fa-solid fa-magnifying-glass"></i><span>Browse Items</span></a>
+  <a href="/map"><i class="fa-solid fa-map-location-dot"></i><span>Map</span></a>
+  <a href="/dashboard/matches"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Potential Matches</span></a>
+  <a href="/dashboard/claims"><i class="fa-solid fa-clipboard-check"></i><span>Claims</span></a>
+  <a href="/dashboard/my-reports"><i class="fa-solid fa-box"></i><span>My Reports</span></a>
+  <a href="/messages"><i class="fa-solid fa-message"></i><span>Messages</span></a>
+  <a href="/dashboard/profile"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  <form th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button type="submit"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button></form>
+</aside>

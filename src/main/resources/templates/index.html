@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('FindIt')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Trusted community recovery</span>
+        <h1>Lost Something?<br><span>Let's Find It Together.</span></h1>
+        <p>Every lost belonging has a story. FindIt brings people together to reconnect lost items with their rightful owners.</p>
+        <div class="hero-actions"><a class="btn btn-primary btn-lg" href="/items/lost/new"><i class="fa-solid fa-magnifying-glass"></i> Report Lost Item</a><a class="btn btn-outline-primary btn-lg" href="/items/found/new"><i class="fa-solid fa-hand-holding-heart"></i> Report Found Item</a><a class="btn btn-light btn-lg" href="/browse">Explore Items</a></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="visual-card"><i class="fa-solid fa-bag-shopping"></i><span>Found nearby</span><strong>Leather Backpack</strong><small><i class="fa-solid fa-location-dot"></i> Mysuru, Karnataka</small></div>
+          <div class="radar"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="search-strip"><div class="container"><form action="/browse" class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input name="q" placeholder="Search lost or found items, locations or keywords"><button class="btn btn-primary">Search</button></form></div></section>
+<section class="stats-section"><div class="container"><div class="row g-3">
+  <div class="col-6 col-lg-3"><div class="stat-card"><span><i class="fa-solid fa-box-open"></i></span><strong th:text="${lostCount}">0</strong><small>Lost Items</small></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><span><i class="fa-solid fa-location-dot"></i></span><strong th:text="${foundCount}">0</strong><small>Found Items</small></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><span><i class="fa-solid fa-circle-check"></i></span><strong th:text="${returnedCount}">0</strong><small>Successfully Returned</small></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><span><i class="fa-solid fa-users"></i></span><strong th:text="${userCount}">0</strong><small>Registered Users</small></div></div>
+</div></div></section>
+<section class="section"><div class="container"><div class="section-heading"><div><span class="eyebrow">Community reports</span><h2>Recently lost</h2></div><a href="/browse?type=LOST">Explore lost items <i class="fa-solid fa-arrow-right"></i></a></div><div class="row g-4">
+  <div class="col-md-6 col-lg-4" th:each="item:${recentLostItems}"><div th:replace="~{fragments/item-card :: card(${item})}"></div></div>
+  <div class="col-12 empty-state" th:if="${#lists.isEmpty(recentLostItems)}"><i class="fa-solid fa-box-open"></i><h3>No recently lost items</h3><p>Be the first to report a lost item.</p><a class="btn btn-primary" href="/items/lost/new">Report Lost Item</a></div>
+</div></div></section>
+<section class="section pt-0"><div class="container"><div class="section-heading"><div><span class="eyebrow">Ready to reconnect</span><h2>Recently found</h2></div><a href="/browse?type=FOUND">Explore found items <i class="fa-solid fa-arrow-right"></i></a></div><div class="row g-4">
+  <div class="col-md-6 col-lg-4" th:each="item:${recentFoundItems}"><div th:replace="~{fragments/item-card :: card(${item})}"></div></div>
+  <div class="col-12 empty-state" th:if="${#lists.isEmpty(recentFoundItems)}"><i class="fa-solid fa-hand-holding-heart"></i><h3>No recently found items</h3><p>Help return a belonging by sharing a found-item report.</p><a class="btn btn-primary" href="/items/found/new">Report Found Item</a></div>
+</div></div></section>
+<section class="section how-section" id="how-it-works"><div class="container"><div class="text-center section-heading centered"><span class="eyebrow">Simple & secure</span><h2>How FindIt works</h2></div><div class="row g-4">
+  <div class="col-md-4"><div class="how-card"><b>1</b><i class="fa-solid fa-clipboard-list"></i><h3>Post a report</h3><p>Add item details, location and clear photographs.</p></div></div>
+  <div class="col-md-4"><div class="how-card"><b>2</b><i class="fa-solid fa-magnifying-glass"></i><h3>Match & connect</h3><p>Browse listings and contact the reporter securely.</p></div></div>
+  <div class="col-md-4"><div class="how-card"><b>3</b><i class="fa-solid fa-handshake"></i><h3>Recover safely</h3><p>Verify the item and mark it returned.</p></div></div>
+</div></div></section>
+<section class="section community-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">A community that cares</span><h2>Small actions, meaningful reunions</h2></div></div><div class="row g-3">
+  <div class="col-md-4"><article class="community-card"><span><i class="fa-solid fa-wand-magic-sparkles"></i></span><h3>Smarter suggestions</h3><p>Potential matches bring similar reports together for people to review.</p></article></div>
+  <div class="col-md-4"><article class="community-card"><span><i class="fa-solid fa-shield-halved"></i></span><h3>Privacy by design</h3><p>Use secure messaging and approximate map locations to connect safely.</p></article></div>
+  <div class="col-md-4"><article class="community-card"><span><i class="fa-solid fa-handshake-angle"></i></span><h3>Recovery, verified</h3><p>Both people confirm a successful return before it is marked recovered.</p></article></div>
+</div></div></section>
+<section class="section"><div class="container"><div class="text-center section-heading centered"><span class="eyebrow">Popular categories</span><h2>Find items across categories</h2></div><div class="category-grid">
+  <a href="/browse?category=Electronics"><i class="fa-solid fa-mobile-screen"></i><span>Electronics</span></a><a href="/browse?category=Documents"><i class="fa-solid fa-file-lines"></i><span>Documents</span></a><a href="/browse?category=Wallet"><i class="fa-solid fa-wallet"></i><span>Wallet</span></a><a href="/browse?category=Bags"><i class="fa-solid fa-bag-shopping"></i><span>Bags</span></a><a href="/browse?category=Keys"><i class="fa-solid fa-key"></i><span>Keys</span></a><a href="/browse?category=Others"><i class="fa-solid fa-shapes"></i><span>Others</span></a>
+</div></div></section>
+<section class="cta-section"><div class="container"><div class="cta-box"><div><span>Found or lost an item?</span><h2>Help bring it back home.</h2></div><div><a class="btn btn-light btn-lg" href="/register">Create Free Account</a></div></div></div></section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/notifications :: notifications}"></div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<div th:fragment="notifications" xmlns:th="http://www.thymeleaf.org">
+  <div th:if="${success}" class="toast-wrap"><div class="app-toast success"><i class="fa-solid fa-circle-check"></i><span th:text="${success}"></span><button type="button" onclick="this.parentElement.remove()">×</button></div></div>
+  <div th:if="${error}" class="toast-wrap"><div class="app-toast error"><i class="fa-solid fa-circle-exclamation"></i><span th:text="${error}"></span><button type="button" onclick="this.parentElement.remove()">×</button></div></div>
+</div>
