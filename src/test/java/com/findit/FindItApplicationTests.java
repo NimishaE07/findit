@@ -64,7 +64,8 @@ class FindItApplicationTests {
             mongoAddress = mongoServer.bind();
         }
         registry.add("MONGODB_URI",
-                () -> "mongodb://127.0.0.1:" + mongoAddress.getPort() + "/findit-test");
+                () -> "mongodb://127.0.0.1:" + mongoAddress.getPort() + "/");
+        registry.add("MONGODB_DATABASE", () -> "findit-test");
     }
 
     @AfterAll
