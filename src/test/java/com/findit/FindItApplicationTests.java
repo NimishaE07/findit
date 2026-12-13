@@ -63,9 +63,8 @@ class FindItApplicationTests {
         if (mongoAddress == null) {
             mongoAddress = mongoServer.bind();
         }
-        registry.add("spring.data.mongodb.uri",
+        registry.add("MONGODB_URI",
                 () -> "mongodb://127.0.0.1:" + mongoAddress.getPort() + "/findit-test");
-        registry.add("spring.data.mongodb.database", () -> "findit-test");
     }
 
     @AfterAll

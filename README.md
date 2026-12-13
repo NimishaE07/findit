@@ -25,19 +25,19 @@ The app uses MongoDB in every profile. Configure these environment variables bef
 
 | Variable | Purpose |
 | --- | --- |
-| `MONGODB_HOST` | Atlas cluster hostname (defaults to the configured FindIt Atlas host) |
-| `MONGODB_DATABASE` | Database name (defaults to `nimishae07_db_user`) |
+| `MONGODB_URI` | Optional MongoDB connection string including the database name; takes precedence over the host/database fallback |
+| `MONGODB_HOST` | Atlas cluster hostname used when `MONGODB_URI` is not set |
+| `MONGODB_DATABASE` | Database name used when `MONGODB_URI` is not set (defaults to `nimishae07_db_user`) |
 | `MONGODB_USERNAME` | MongoDB database username |
 | `MONGODB_PASSWORD` | MongoDB database password; keep it in an environment secret |
 | `ADMIN_EMAIL` | Optional email for the first administrator |
 | `ADMIN_PASSWORD` | Optional strong password for the first administrator |
 
-The username and password are applied as MongoDB credentials and are not embedded in the connection URI or source code. For local development, set these values in your shell or IDE environment; do not commit them to a properties file.
+When using `MONGODB_URI`, keep credentials out of the URI and provide them through `MONGODB_USERNAME` and `MONGODB_PASSWORD`. Otherwise, the application composes a connection string from `MONGODB_HOST` and `MONGODB_DATABASE`. For local development, set these values in your shell or IDE environment; do not commit them to a properties file.
 
 Example PowerShell setup (replace placeholders locally; never commit real credentials):
 ```powershell
-$env:MONGODB_HOST="cluster0.example.mongodb.net"
-$env:MONGODB_DATABASE="findit"
+$env:MONGODB_URI="mongodb+srv://cluster0.example.mongodb.net/findit?authSource=admin&retryWrites=true&w=majority"
 $env:MONGODB_USERNAME="your-database-user"
 $env:MONGODB_PASSWORD="your-rotated-database-password"
 mvn spring-boot:run
@@ -56,13 +56,12 @@ Open `http://localhost:8080`.
 
 The project is configured for Vercel's **Container Runtime (Beta)** using [Dockerfile.vercel](./Dockerfile.vercel). This runs the Java server as a container; Vercel's standard static-site deployment cannot run Spring Boot.
 
-Before deploying, provision a network-accessible MySQL database and set these Production environment variables in the Vercel project settings:
+Before deploying, provision a network-accessible MongoDB Atlas database and set these Production environment variables in the Vercel project settings:
 
 | Variable | Value |
 | --- | --- |
 | `SPRING_PROFILES_ACTIVE` | `vercel` |
-| `MONGODB_HOST` | MongoDB Atlas cluster hostname |
-| `MONGODB_DATABASE` | Database name |
+| `MONGODB_URI` | MongoDB connection string including the target database name |
 | `MONGODB_USERNAME` | MongoDB database user |
 | `MONGODB_PASSWORD` | MongoDB password (Vercel secret) |
 | `ADMIN_EMAIL` | Email for the first administrator |
